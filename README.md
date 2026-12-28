@@ -14,6 +14,8 @@ The command writes `results/pilot.json`, including versions, settings, failure c
 
 The [research selection gate](docs/RESEARCH_SELECTION_GATE.md) compares candidate contributions against current work and defines ten evidence tasks to complete before committing to the main research question.
 
+The [remote hardware and review access plan](docs/HARDWARE_AND_REVIEW_ACCESS.md) identifies the first feasible IBM Open experiment, other access routes, and public researchers to contact for criticism.
+
 The [ten-gate execution record](docs/GATE_EXECUTION_2026-12-28.md) tracks what has actually been completed, including a circuit-level preflight, finite-label promotion check, and data-access audit. Reproduce its checks with:
 
 ```powershell

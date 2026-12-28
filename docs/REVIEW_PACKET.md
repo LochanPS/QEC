@@ -2,6 +2,8 @@
 
 Prepared 28 December 2026. No outreach or independent review has occurred. This packet makes gates 1 and 9 reviewable without representing public papers as interviews.
 
+See the [remote hardware and public contact plan](HARDWARE_AND_REVIEW_ACCESS.md) for concrete access and outreach routes.
+
 ## Proposed question in one paragraph
 
 We are studying whether the right amount and kind of calibration evidence can be chosen by its expected effect on a QEC **decoder decision**. A circuit-level pilot shows that true updated matching weights can help under a local change and hurt under a global change. A constructed correlated-Pauli surface-code circuit shows two noise worlds with identical passive detector distributions but opposite best logical decisions. We want to determine whether a realistic, affordable labeled memory or other probe can distinguish decision-relevant cases, and whether choosing it beats fixed calibration schedules at equal total cost. We are not proposing a replacement decoder.
