@@ -1,0 +1,13 @@
+# QEC
+
+Research on when changing noise justifies recalibrating a quantum error correction decoder. The first milestone compares fixed matching weights with weights built from a known changed noise model. The known model has privileged information and provides a feasibility reference.
+
+This repository currently contains a small simulation experiment, not a trained decoder or a hardware result. It uses a rotated surface-code memory circuit, converts it to a Stim detector error model, and raises the probabilities of a selected group of error mechanisms. This models a controlled change in relative fault rates at the detector-model level. It does not establish that a physical device produces that change.
+
+Run with Python 3.11 and [uv](https://docs.astral.sh/uv/)
+
+```powershell
+uv run --isolated --with stim==1.16.0 --with pymatching==2.4.0 --with numpy==2.3.2 python -m qec_study.pilot
+```
+
+The command writes `results/pilot.json`, including versions, settings, failure counts, and paired uncertainty estimates. See [research design](docs/RESEARCH_DESIGN.md) for the question, related work, next experiments, and limits.
