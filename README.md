@@ -13,3 +13,11 @@ uv run --isolated --with stim==1.16.0 --with pymatching==2.4.0 --with numpy==2.3
 The command writes `results/pilot.json`, including versions, settings, failure counts, and paired uncertainty estimates. See [research design](docs/RESEARCH_DESIGN.md) for the question, related work, next experiments, and limits.
 
 The [research selection gate](docs/RESEARCH_SELECTION_GATE.md) compares candidate contributions against current work and defines ten evidence tasks to complete before committing to the main research question.
+
+The [ten-gate execution record](docs/GATE_EXECUTION_2026-12-28.md) tracks what has actually been completed, including a circuit-level preflight, finite-label promotion check, and data-access audit. Reproduce its checks with:
+
+```powershell
+uv run --isolated --with stim==1.16.0 python -m qec_study.ambiguity_check
+uv run --isolated --with stim==1.16.0 --with pymatching==2.4.0 --with numpy==2.3.2 python -m qec_study.circuit_preflight
+uv run --isolated --with stim==1.16.0 --with pymatching==2.4.0 --with numpy==2.3.2 python -m qec_study.promotion_preflight
+```
