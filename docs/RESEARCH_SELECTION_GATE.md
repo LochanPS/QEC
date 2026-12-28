@@ -4,6 +4,8 @@ Desk study updated 28 December 2026. This is a plan for choosing a research prob
 
 See the [ten-gate execution record](GATE_EXECUTION_2026-12-28.md) for the later circuit-level checks, expanded prior-art audit, and explicit open gates.
 
+The [decision memo](DECISION_MEMO_2026-12-28.md) updates the provisional choice after chronological held-out-shift pilots and the additional Google QEC control prior-art check.
+
 ## Research position
 
 The strongest provisional direction is **decision-relevant calibration under drift**:

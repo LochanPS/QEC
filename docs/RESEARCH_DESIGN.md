@@ -10,13 +10,13 @@ The first experiment establishes whether a change in **relative** fault probabil
 
 Run on 28 December 2026 with Stim 1.16.0 and PyMatching 2.4.0. Each setting used 100,000 paired simulated shots at distance 3 and five syndrome rounds. The changed model scaled the probabilities of the 135 error mechanisms incident to detector IDs 0–7. The oracle matching graph was built from that changed model; the fixed graph used the original model.
 
-| Probability factor | Fixed failures | Oracle failures | Fixed minus oracle failure rate | Approximate paired 95% interval |
+| Probability factor | Fixed failures | Known-model failures | Fixed minus known-model failure rate | Approximate paired 95% interval |
 | --- | ---: | ---: | ---: | ---: |
 | 1 | 447 | 447 | 0 | 0 to 0 |
 | 3 | 1,028 | 1,010 | 0.00018 | 0.000026 to 0.000334 |
 | 10 | 5,274 | 5,335 | -0.00061 | -0.001227 to 0.000007 |
 
-These are exploratory results from one circuit, one perturbation region, and one seed per setting. The interval accounts for paired shot outcomes but not selection of the settings or noise scenario. An oracle graph can still lose: minimum-weight matching is an approximation to optimal decoding, and graph weights alone do not guarantee monotonic logical performance. This pilot supports testing update decisions, not a general claim that recalibration helps. The next milestone must use circuit-level noise, independent trajectories, and budget-matched policies.
+These are exploratory results from one circuit, one perturbation region, and one seed per setting. The interval accounts for paired shot outcomes but not selection of the settings or noise scenario. A known-model graph can still lose: minimum-weight matching is an approximation to optimal decoding, and graph weights alone do not guarantee monotonic logical performance. This first detector-model perturbation is superseded by the [circuit-level preflights](GATE_EXECUTION_2026-12-28.md). It supports testing update decisions, not a general claim that recalibration helps.
 
 ## Closest work
 

@@ -14,9 +14,9 @@ from pathlib import Path
 import stim
 
 
-def world(p_logical: float, p_harmless: float) -> stim.Circuit:
+def world(p_logical: float, p_harmless: float, basis: str = "x") -> stim.Circuit:
     base = stim.Circuit.generated(
-        "surface_code:rotated_memory_x", distance=3, rounds=5
+        f"surface_code:rotated_memory_{basis}", distance=3, rounds=5
     ).flattened()
     result = stim.Circuit()
     inserted = False
@@ -108,6 +108,11 @@ def main() -> None:
     assert worlds[0]["detector_firing_probability"] == worlds[1]["detector_firing_probability"]
     assert worlds[0]["risk_never_flip"] > worlds[0]["risk_flip_on_D0"]
     assert worlds[1]["risk_never_flip"] < worlds[1]["risk_flip_on_D0"]
+    z_probe_models = [
+        str(world(p_logical, p_harmless, basis="z").detector_error_model().flattened())
+        for p_logical, p_harmless in ((0.09, 0.01), (0.01, 0.09))
+    ]
+    assert z_probe_models[0] == z_probe_models[1]
     report = {
         "stim_version": stim.__version__,
         "fault_pattern_circuit": "rotated_memory_x, distance 3, five rounds, depolarization 0.003",
@@ -117,6 +122,7 @@ def main() -> None:
         "same_detector_history": True,
         "different_logical_outcome": True,
         "constructed_circuit_worlds": worlds,
+        "z_memory_probe_same_dem_in_both_worlds": True,
         "labeled_probe": {
             "shots": 100,
             "choose_high_logical_rate_if_at_least_this_many_flips": 4,
